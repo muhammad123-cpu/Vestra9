@@ -81,6 +81,12 @@ footer{margin-top:30px;padding:26px 0;color:var(--mut);font-size:14px}
 .c b{display:block;width:70%;height:7px;border-radius:4px;background:#fff;margin-bottom:5px}
 .c u{display:block;width:45%;height:6px;border-radius:3px;background:#3a3a42}
 .l3{transform:translateZ(110px);right:7%;top:19%;width:80px;height:auto;border-radius:12px;background:#000;border:0;box-shadow:0 22px 40px rgba(0,0,0,.8),0 0 30px rgba(255,255,255,.12)}
+.was{font-size:20px;font-weight:600;color:var(--mut);text-decoration:line-through;text-decoration-color:#ff3b3b;text-decoration-thickness:3px;margin-right:12px}
+.now{font-size:36px}
+.sale{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:999px;background:#1b1b20;font-size:14px;font-weight:600}
+.sale i{width:8px;height:8px;border-radius:50%;background:#ff3b3b;animation:bl 1.2s ease-in-out infinite}
+@keyframes bl{50%{opacity:.25}}
+.sale b{font-variant-numeric:tabular-nums}
 .tt{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:10px 18px;border-radius:999px;background:#1b1b20;color:var(--ink);text-decoration:none;font-weight:600;transition:background .2s}
 .tt:hover{background:#2a2a31}
 #admin{display:none}
@@ -101,8 +107,9 @@ footer{margin-top:30px;padding:26px 0;color:var(--mut);font-size:14px}
 <section id="services">
 <h2>What we build</h2><p class="sub">Clear pricing, no surprises.</p>
 <div class="grid">
-<div class="card"><h3>Business website</h3><p>Up to 5 pages, mobile-ready, built to be found on Google.</p><div class="price">£199.99</div></div>
-></div>
+<div class="card"><h3>Business website</h3><p>Up to 5 pages, mobile-ready, built to be found on Google.</p>
+<div class="price"><span class="was" id="was">£199.99</span><span class="now" id="now">£49.99</span></div>
+<div class="sale" id="sale"><i></i>Sale ends in <b id="cd">--d --h --m --s</b></div></div>
 </div>
 </section>
 
@@ -172,6 +179,19 @@ $("ml").textContent=EMAIL;$("ml").href="mailto:"+EMAIL;
   document.addEventListener("pointerleave",function(){bs.forEach(function(b){b.classList.remove("near");b.style.transform=""})});
 })();
 
+/* sale countdown: fixed end date, same for everyone */
+(function(){
+  var END=Date.UTC(2026,11,18,23,59,59);
+  function p(n){return (n<10?"0":"")+n}
+  function tick(){
+    var ms=END-Date.now();
+    if(ms<=0){$("was").style.display="none";$("now").textContent="£199.99";$("sale").textContent="Sale ended";clearInterval(iv);return}
+    var s=Math.floor(ms/1000);
+    $("cd").textContent=Math.floor(s/86400)+"d "+p(Math.floor(s%86400/3600))+"h "+p(Math.floor(s%3600/60))+"m "+p(s%60)+"s";
+  }
+  var iv=setInterval(tick,1000);tick();
+})();
+
 /* quote -> email */
 function validEmail(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)}
 function show(el,text,err){el.textContent=text;el.className="msg"+(err?" e":"");el.style.display="block"}
@@ -189,3 +209,4 @@ $("qs").onclick=function(){
 </script>
 </body>
 </html>
+
